@@ -1,0 +1,819 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LASER LOOKUP — Q2 2026</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23050810'/%3E%3Ccircle cx='32' cy='32' r='28' stroke='%2300c8ff' stroke-width='2' fill='none'/%3E%3Ccircle cx='32' cy='32' r='19' stroke='%2300c8ff' stroke-width='1.2' fill='none' opacity='.6'/%3E%3Ccircle cx='32' cy='32' r='10' stroke='%2300c8ff' stroke-width='1' fill='none' opacity='.5'/%3E%3Ccircle cx='32' cy='32' r='3' fill='%2300c8ff' opacity='.95'/%3E%3Cline x1='32' y1='2' x2='32' y2='12' stroke='%2300c8ff' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='32' y1='52' x2='32' y2='62' stroke='%2300c8ff' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='2' y1='32' x2='12' y2='32' stroke='%2300c8ff' stroke-width='2' stroke-linecap='round'/%3E%3Cline x1='52' y1='32' x2='62' y2='32' stroke='%2300c8ff' stroke-width='2' stroke-linecap='round'/%3E%3Cpath d='M8 18 L8 8 L18 8' stroke='%2300c8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M46 8 L56 8 L56 18' stroke='%2300c8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M8 46 L8 56 L18 56' stroke='%2300c8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3Cpath d='M46 56 L56 56 L56 46' stroke='%2300c8ff' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E">
+<link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Barlow+Condensed:wght@300;400;500;600;700&family=Barlow:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #050810;
+    --bg2: #080d1a;
+    --panel: #0b1120;
+    --panel2: #0e1628;
+    --border: rgba(0,200,255,0.12);
+    --border-bright: rgba(0,200,255,0.35);
+    --accent: #00c8ff;
+    --accent2: #00ffb3;
+    --accent3: #ff6b35;
+    --text: #c8e0f0;
+    --text-dim: #4a6a80;
+    --text-bright: #e8f4ff;
+    --mono: 'Share Tech Mono', monospace;
+    --sans: 'Barlow Condensed', sans-serif;
+    --body: 'Barlow', sans-serif;
+    --glow: 0 0 20px rgba(0,200,255,0.15);
+    --glow-strong: 0 0 40px rgba(0,200,255,0.25);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--body);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Animated grid background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,200,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,200,255,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Ambient glow orbs */
+  body::after {
+    content: '';
+    position: fixed;
+    top: -200px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 400px;
+    background: radial-gradient(ellipse, rgba(0,200,255,0.06) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrapper {
+    position: relative;
+    z-index: 1;
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+  }
+
+  /* ── HEADER ── */
+  header {
+    padding: 32px 0 24px;
+    border-bottom: 1px solid var(--border);
+    margin-bottom: 28px;
+    position: relative;
+  }
+
+  .header-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .logo-area {}
+
+  .logo-eyebrow {
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--accent);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    opacity: 0.8;
+  }
+
+  h1 {
+    font-family: var(--sans);
+    font-size: 76px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-bright);
+    line-height: 1;
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    text-shadow: 0 0 30px rgba(0,200,255,0.4);
+  }
+
+  h1 span.hl {
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(0,200,255,0.6);
+  }
+
+  /* Night vision goggles SVG icon */
+  .nvg-icon {
+    flex-shrink: 0;
+    filter: drop-shadow(0 0 10px rgba(0,200,255,0.7)) drop-shadow(0 0 24px rgba(0,200,255,0.4));
+    animation: nvg-breathe 3s ease-in-out infinite;
+  }
+  @keyframes nvg-breathe {
+    0%,100% { filter: drop-shadow(0 0 10px rgba(0,200,255,0.7)) drop-shadow(0 0 24px rgba(0,200,255,0.4)); }
+    50%      { filter: drop-shadow(0 0 18px rgba(0,200,255,1))   drop-shadow(0 0 40px rgba(0,200,255,0.6)); }
+  }
+
+  .header-meta {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 20px;
+    color: var(--text-dim);
+    line-height: 2;
+    padding-top: 4px;
+  }
+
+  .header-meta .live {
+    color: var(--accent2);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+  }
+
+  .dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--accent2);
+    animation: pulse 2s ease-in-out infinite;
+    box-shadow: 0 0 8px var(--accent2);
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .scan-line {
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    height: 1px;
+    width: 100%;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    animation: scan 4s linear infinite;
+  }
+
+  @keyframes scan {
+    0% { transform: scaleX(0) translateX(-100%); }
+    100% { transform: scaleX(1) translateX(100%); }
+  }
+
+  /* ── HELICOPTER ── */
+  .heli-stage {
+    position: absolute;
+    bottom: 2px;
+    left: 0;
+    width: 100%;
+    height: 64px;
+    pointer-events: none;
+    overflow: hidden;
+  }
+
+  .heli-svg {
+    position: absolute;
+    bottom: 0;
+    animation: heli-fly 18s linear infinite;
+    filter: drop-shadow(0 0 6px rgba(0,200,255,0.6));
+  }
+
+  @keyframes heli-fly {
+    0%   { left: -120px; transform: scaleX(-1); }
+    48%  { left: calc(100% + 10px); transform: scaleX(-1); }
+    49%  { left: calc(100% + 10px); transform: scaleX(1); }
+    50%  { left: calc(100% + 10px); transform: scaleX(1); }
+    98%  { left: -120px; transform: scaleX(1); }
+    99%  { left: -120px; transform: scaleX(-1); }
+    100% { left: -120px; transform: scaleX(-1); }
+  }
+
+  /* Rotor spin via CSS on the SVG lines */
+  .heli-svg .main-rotor, .heli-svg .main-rotor-2 { display: none; }
+  .heli-svg .tail-rotor {
+    transform-origin: 120px 24px;
+    animation: tail-spin 0.12s linear infinite;
+  }
+  @keyframes rotor-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+  @keyframes tail-spin {
+    from { transform: rotate(0deg); }
+    to   { transform: rotate(360deg); }
+  }
+
+  /* ── SEARCH ── */
+  .search-zone {
+    position: relative;
+    margin-bottom: 20px;
+  }
+
+  .search-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+  }
+
+  .search-icon {
+    position: absolute;
+    left: 18px;
+    font-family: var(--mono);
+    font-size: 25px;
+    color: var(--accent);
+    opacity: 0.7;
+    pointer-events: none;
+    z-index: 2;
+  }
+
+  #search {
+    width: 100%;
+    background: var(--panel);
+    border: 1px solid var(--border-bright);
+    color: var(--text-bright);
+    font-family: var(--mono);
+    font-size: 27px;
+    letter-spacing: 0.05em;
+    padding: 16px 18px 16px 46px;
+    outline: none;
+    transition: all 0.3s ease;
+    clip-path: polygon(0 0, calc(100% - 16px) 0, 100% 16px, 100% 100%, 16px 100%, 0 calc(100% - 16px));
+  }
+
+  #search::placeholder { color: var(--text-dim); opacity: 0.6; }
+
+  #search:focus {
+    border-color: var(--accent);
+    box-shadow: var(--glow-strong), inset 0 0 20px rgba(0,200,255,0.05);
+    background: var(--panel2);
+  }
+
+  .search-corner {
+    position: absolute;
+    right: 0; top: 0;
+    width: 16px; height: 16px;
+    border-top: 1px solid var(--accent);
+    border-right: 1px solid var(--accent);
+    opacity: 0.5;
+  }
+  .search-corner-bl {
+    position: absolute;
+    left: 0; bottom: 0;
+    width: 16px; height: 16px;
+    border-bottom: 1px solid var(--accent);
+    border-left: 1px solid var(--accent);
+    opacity: 0.5;
+  }
+
+  /* ── STATS BAR ── */
+  .stats-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 4px;
+    margin-bottom: 16px;
+    font-family: var(--mono);
+    font-size: 20px;
+    color: var(--text-dim);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .stats-left { display: flex; align-items: center; gap: 16px; }
+
+  .stat-chip {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .stat-num {
+    color: var(--accent);
+    font-size: 24px;
+    font-weight: bold;
+    text-shadow: 0 0 10px rgba(0,200,255,0.5);
+  }
+
+  .filter-pills {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .pill {
+    font-family: var(--mono);
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    padding: 4px 13px;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    background: transparent;
+    text-transform: uppercase;
+  }
+
+  .pill:hover, .pill.active {
+    border-color: var(--accent);
+    color: var(--accent);
+    background: rgba(0,200,255,0.06);
+    box-shadow: 0 0 10px rgba(0,200,255,0.1);
+  }
+
+  /* ── TABLE ── */
+  .table-container {
+    position: relative;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  thead tr {
+    border-bottom: 1px solid var(--border-bright);
+  }
+
+  th {
+    font-family: var(--mono);
+    font-size: 18px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding: 10px 14px;
+    text-align: left;
+    font-weight: normal;
+    opacity: 0.7;
+  }
+
+  th.r { text-align: right; }
+
+  tbody tr {
+    border-bottom: 1px solid rgba(0,200,255,0.05);
+    transition: all 0.15s ease;
+    cursor: default;
+  }
+
+  tbody tr:hover {
+    background: rgba(0,200,255,0.04);
+    border-bottom-color: rgba(0,200,255,0.15);
+  }
+
+  tbody tr:hover td { color: var(--text-bright); }
+
+  td {
+    padding: 12px 14px;
+    font-size: 22px;
+    color: var(--text);
+    vertical-align: middle;
+    transition: color 0.15s;
+  }
+
+  td.item-name {
+    font-family: var(--sans);
+    font-size: 27px;
+    font-weight: 400;
+    letter-spacing: 0.02em;
+  }
+
+  td.price {
+    text-align: right;
+    font-family: var(--mono);
+    font-size: 25px;
+    color: var(--accent2);
+    text-shadow: 0 0 12px rgba(0,255,179,0.3);
+    white-space: nowrap;
+  }
+
+  td.unit {
+    font-family: var(--mono);
+    font-size: 20px;
+    color: var(--text-dim);
+    white-space: nowrap;
+  }
+
+  .poa {
+    color: var(--text-dim) !important;
+    font-style: italic;
+    text-shadow: none !important;
+  }
+
+  /* Category badge */
+  .cat {
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 17px;
+    letter-spacing: 0.1em;
+    padding: 3px 10px;
+    text-transform: uppercase;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+
+  .cat-abs       { color: #00c8ff; border-color: rgba(0,200,255,0.3); background: rgba(0,200,255,0.06); }
+  .cat-mfc       { color: #00ffb3; border-color: rgba(0,255,179,0.3); background: rgba(0,255,179,0.06); }
+  .cat-hpl       { color: #ff9f45; border-color: rgba(255,159,69,0.3); background: rgba(255,159,69,0.06); }
+  .cat-services  { color: #b87fff; border-color: rgba(184,127,255,0.3); background: rgba(184,127,255,0.06); }
+  .cat-accessories { color: #7fc8ff; border-color: rgba(127,200,255,0.3); background: rgba(127,200,255,0.06); }
+  .cat-backsplashes { color: #ffda6b; border-color: rgba(255,218,107,0.3); background: rgba(255,218,107,0.06); }
+  .cat-glue      { color: #ff7eb3; border-color: rgba(255,126,179,0.3); background: rgba(255,126,179,0.06); }
+  .cat-joiners   { color: #6bffd8; border-color: rgba(107,255,216,0.3); background: rgba(107,255,216,0.06); }
+  .cat-rubber    { color: #ffa07a; border-color: rgba(255,160,122,0.3); background: rgba(255,160,122,0.06); }
+  .cat-legs      { color: #80ffcc; border-color: rgba(128,255,204,0.3); background: rgba(128,255,204,0.06); }
+  .cat-white     { color: #c8d8ff; border-color: rgba(200,216,255,0.3); background: rgba(200,216,255,0.06); }
+  .cat-sealant   { color: #ffd6a5; border-color: rgba(255,214,165,0.3); background: rgba(255,214,165,0.06); }
+
+  mark {
+    background: rgba(0,200,255,0.2);
+    color: #00e5ff;
+    border-radius: 2px;
+    padding: 0 2px;
+  }
+
+  .empty-state {
+    text-align: center;
+    padding: 60px 20px;
+    font-family: var(--mono);
+    color: var(--text-dim);
+    font-size: 18px;
+    line-height: 2;
+    display: none;
+  }
+
+  .empty-state .big { font-size: 39px; color: rgba(0,200,255,0.2); display: block; margin-bottom: 8px; }
+
+  /* Row entry animation */
+  @keyframes rowIn {
+    from { opacity: 0; transform: translateX(-6px); }
+    to   { opacity: 1; transform: translateX(0); }
+  }
+
+  tbody tr { animation: rowIn 0.15s ease both; }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg2); }
+  ::-webkit-scrollbar-thumb { background: rgba(0,200,255,0.3); }
+
+  /* Footer */
+  footer {
+    margin-top: 40px;
+    padding-top: 16px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--mono);
+    font-size: 18px;
+    color: var(--text-dim);
+    letter-spacing: 0.08em;
+  }
+</style>
+</head>
+<body>
+
+<div class="wrapper">
+
+  <header>
+    <div class="header-top">
+      <div class="logo-area">
+        <div class="logo-eyebrow">// QUALITY POSTFORM — MATERIALS &amp; SERVICES</div>
+        <h1>
+          <!-- Laser targeting / rangefinder icon -->
+          <svg class="nvg-icon" width="52" height="52" viewBox="0 0 52 52" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Outer targeting ring -->
+            <circle cx="26" cy="26" r="23" stroke="#00c8ff" stroke-width="1.5" fill="none"/>
+            <!-- Middle ring -->
+            <circle cx="26" cy="26" r="15" stroke="#00c8ff" stroke-width="1" fill="none" opacity="0.6"/>
+            <!-- Inner ring -->
+            <circle cx="26" cy="26" r="8" stroke="#00c8ff" stroke-width="1" fill="none" opacity="0.5"/>
+            <!-- Centre dot — laser point -->
+            <circle cx="26" cy="26" r="2.2" fill="#00c8ff" opacity="0.95"/>
+            <circle cx="26" cy="26" r="2.2" stroke="#00c8ff" stroke-width="0.5"/>
+            <!-- Crosshair lines — top -->
+            <line x1="26" y1="1"  x2="26" y2="10" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- bottom -->
+            <line x1="26" y1="42" x2="26" y2="51" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- left -->
+            <line x1="1"  y1="26" x2="10" y2="26" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- right -->
+            <line x1="42" y1="26" x2="51" y2="26" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round"/>
+            <!-- Gap markers on middle ring crosshairs -->
+            <line x1="26" y1="12" x2="26" y2="18" stroke="#00c8ff" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <line x1="26" y1="34" x2="26" y2="40" stroke="#00c8ff" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <line x1="12" y1="26" x2="18" y2="26" stroke="#00c8ff" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <line x1="34" y1="26" x2="40" y2="26" stroke="#00c8ff" stroke-width="1" stroke-linecap="round" opacity="0.4"/>
+            <!-- Corner bracket marks — top-left -->
+            <path d="M6 14 L6 6 L14 6" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- top-right -->
+            <path d="M38 6 L46 6 L46 14" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- bottom-left -->
+            <path d="M6 38 L6 46 L14 46" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- bottom-right -->
+            <path d="M38 46 L46 46 L46 38" stroke="#00c8ff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+            <!-- Rotating scan arc -->
+            <circle cx="26" cy="26" r="23" stroke="#00c8ff" stroke-width="1.5" fill="none"
+              stroke-dasharray="18 126" stroke-linecap="round" opacity="0.7">
+              <animateTransform attributeName="transform" type="rotate" from="0 26 26" to="360 26 26" dur="4s" repeatCount="indefinite"/>
+            </circle>
+          </svg>
+          LASER <span class="hl">LOOKUP</span>
+        </h1>
+      </div>
+      <div class="header-meta">
+        <div class="live"><span class="dot"></span> ACTIVE</div>
+        <div>REV Q2·2026</div>
+        <div>67 ITEMS INDEXED</div>
+        <div>CURRENCY: EUR €</div>
+      </div>
+    </div>
+    <div class="scan-line"></div>
+    <!-- Helicopter flyby with searchlight -->
+    <div class="heli-stage" aria-hidden="true">
+      <svg class="heli-svg" width="140" height="70" viewBox="0 0 140 70" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="slGrad" x1="22" y1="34" x2="0" y2="70" gradientUnits="userSpaceOnUse">
+            <stop offset="0%" stop-color="#e8f4ff" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#e8f4ff" stop-opacity="0.0"/>
+          </linearGradient>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="blur"/>
+            <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          </filter>
+        </defs>
+
+        <!-- Forward searchlight beam (angled ahead of nose) -->
+        <polygon points="22,34 -30,56 10,70" fill="url(#slGrad)" opacity="0.5"/>
+        <line x1="22" y1="34" x2="-18" y2="63" stroke="#e8f4ff" stroke-width="1" opacity="0.4" stroke-linecap="round"/>
+
+        <!-- Main fuselage angular wedge -->
+        <polygon points="18,28 72,22 78,34 72,42 18,42" fill="#080f1c" stroke="#1a3a4a" stroke-width="0.8"/>
+        <!-- Nose angled facet -->
+        <polygon points="18,28 8,35 18,42" fill="#0a1520" stroke="#1a3a4a" stroke-width="0.8"/>
+        <!-- Top spine ridge -->
+        <polygon points="20,28 72,22 72,26 24,30" fill="#0d1a28" stroke="#1e4055" stroke-width="0.5"/>
+        <!-- Cockpit dark visor -->
+        <polygon points="20,29 38,26 40,34 22,36" fill="#020a14" stroke="#00c8ff" stroke-width="0.6" opacity="0.9"/>
+        <polygon points="22,30 36,27 37,30 24,32" fill="#00c8ff" opacity="0.06"/>
+
+        <!-- Tail boom -->
+        <polygon points="72,28 72,36 118,30 118,28" fill="#070d18" stroke="#1a3a4a" stroke-width="0.7"/>
+        <!-- Tail fin vertical -->
+        <polygon points="112,18 120,18 120,30 112,30" fill="#060c17" stroke="#1a3a4a" stroke-width="0.7"/>
+        <!-- Tail fin horizontal -->
+        <polygon points="108,28 126,24 126,26 110,30" fill="#060c17" stroke="#1a3a4a" stroke-width="0.6"/>
+
+        <!-- Tail rotor -->
+        <circle cx="120" cy="24" r="2" fill="#080f1c" stroke="#1e4055" stroke-width="0.8"/>
+        <line x1="120" y1="16" x2="120" y2="22" stroke="#1e4055" stroke-width="1.2" stroke-linecap="round" class="tail-rotor"/>
+        <line x1="114" y1="24" x2="120" y2="24" stroke="#1e4055" stroke-width="1.2" stroke-linecap="round" class="tail-rotor"/>
+
+        <!-- Skids -->
+        <line x1="26" y1="46" x2="62" y2="46" stroke="#1a3a4a" stroke-width="1.2" stroke-linecap="round"/>
+        <line x1="30" y1="42" x2="30" y2="46" stroke="#1a3a4a" stroke-width="1" stroke-linecap="round"/>
+        <line x1="58" y1="42" x2="58" y2="46" stroke="#1a3a4a" stroke-width="1" stroke-linecap="round"/>
+
+        <!-- Weapon stub wings -->
+        <polygon points="44,40 44,48 56,46 56,40" fill="#060c17" stroke="#1a3a4a" stroke-width="0.7"/>
+        <polygon points="44,40 56,40 55,36 45,37" fill="#080f1c" stroke="#1a3a4a" stroke-width="0.5"/>
+        <rect x="46" y="46" width="10" height="3" rx="1" fill="#050b14" stroke="#1a3a4a" stroke-width="0.6"/>
+
+        <!-- Searchlight emitter on nose -->
+        <circle cx="22" cy="35" r="2.5" fill="#e8f4ff" opacity="0.95" filter="url(#glow)"/>
+        <circle cx="22" cy="35" r="4.5" fill="#e8f4ff" opacity="0.15"/>
+
+        <!-- Exhaust heat -->
+        <circle cx="68" cy="20" r="1" fill="#ff6b35" opacity="0.4">
+          <animate attributeName="opacity" values="0.4;0.1;0.4" dur="0.4s" repeatCount="indefinite"/>
+        </circle>
+        <circle cx="72" cy="19" r="0.8" fill="#ff6b35" opacity="0.3">
+          <animate attributeName="opacity" values="0.3;0.0;0.3" dur="0.4s" begin="0.2s" repeatCount="indefinite"/>
+        </circle>
+
+        <!-- Dim red formation light -->
+        <circle cx="10" cy="36" r="1.2" fill="#ff2222" opacity="0.5">
+          <animate attributeName="opacity" values="0.5;0.05;0.5" dur="2.5s" repeatCount="indefinite"/>
+        </circle>
+      </svg>
+    </div>
+  </header>
+
+  <div class="search-zone">
+    <div class="search-wrapper">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="SEARCH ITEMS, CATEGORIES, SIZES…  e.g. abs 18mm  /  cutting  /  hpl gold" autocomplete="off" spellcheck="false" />
+      <div class="search-corner"></div>
+      <div class="search-corner-bl"></div>
+    </div>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stats-left">
+      <div class="stat-chip">
+        <span class="stat-num" id="count">67</span>
+        <span>RESULTS</span>
+      </div>
+      <div id="query-label" style="color:var(--accent);opacity:0.7;"></div>
+    </div>
+    <div class="filter-pills" id="pills"></div>
+  </div>
+
+  <div class="table-container">
+    <table id="table">
+      <thead>
+        <tr>
+          <th style="width:120px;">Category</th>
+          <th>Item / Description</th>
+          <th class="r" style="width:110px;">Price €</th>
+          <th style="width:80px;">Unit</th>
+        </tr>
+      </thead>
+      <tbody id="tbody"></tbody>
+    </table>
+    <div class="empty-state" id="empty">
+      <span class="big">◈</span>
+      NO MATCH FOUND<br>
+      <span style="font-size: 15px;opacity:0.5;">TRY DIFFERENT KEYWORDS</span>
+    </div>
+  </div>
+
+  <footer>
+    <span>LASER LOOKUP // QUALITY POSTFORM</span>
+    <span>ALL PRICES IN EUROS (€) // Q2 2026</span>
+  </footer>
+
+</div>
+
+<script>
+const DATA = [
+  {s:"ABS",item:"ABS 23mm × 2mm — all colours",price:"1.25",unit:"/mtr",tags:"abs edging banding tape"},
+  {s:"ABS",item:"ABS 33mm × 2mm — all colours",price:"1.55",unit:"/mtr",tags:"abs edging banding"},
+  {s:"ABS",item:"ABS 42mm × 2mm — all colours",price:"1.90",unit:"/mtr",tags:"abs edging banding"},
+  {s:"ABS",item:"Tape / Fulljeta 23mm",price:"0.75",unit:"/mtr",tags:"tape fulljeta abs edging"},
+  {s:"Accessories",item:"Adjustable legs 2\"",price:"1.50",unit:"each",tags:"legs adjustable feet"},
+  {s:"Accessories",item:"Keyboard tray",price:"33.00",unit:"each",tags:"keyboard tray desk"},
+  {s:"Accessories",item:"Wire cap",price:"2.95",unit:"each",tags:"wire cap cable"},
+  {s:"Accessories",item:"Wire cap installation",price:"12.65",unit:"each",tags:"wire cap install"},
+  {s:"Accessories",item:"Top connectors",price:"1.25",unit:"each",tags:"connectors top"},
+  {s:"Backsplashes",item:"Plastic backsplash 4200mm / 165\"",price:"33.55",unit:"each",tags:"backsplash plastic"},
+  {s:"Backsplashes",item:"1 corner / 2 ends",price:"1.65",unit:"each",tags:"corner ends backsplash"},
+  {s:"Backsplashes",item:"Insert Aluminium 3050mm + 1000mm",price:"11.30",unit:"/pc",tags:"insert aluminium backsplash"},
+  {s:"Backsplashes",item:"Backsplash 3\" cutting 45°/45° pair",price:"14.85",unit:"pair",tags:"backsplash cutting 45 mitre"},
+  {s:"Backsplashes",item:"Backsplash 3\" cutting to length",price:"3.75",unit:"/pc",tags:"backsplash cutting length"},
+  {s:"Sealant",item:"Colour fill sealant — all colours",price:"13.05",unit:"each",tags:"sealant colour fill joint"},
+  {s:"Glue",item:"Glue 250 ml",price:"",unit:"250ml",tags:"glue adhesive"},
+  {s:"Glue",item:"Glue 500 ml",price:"",unit:"500ml",tags:"glue adhesive"},
+  {s:"Glue",item:"Glue 1 ltr",price:"",unit:"1 ltr",tags:"glue adhesive"},
+  {s:"Glue",item:"Glue 5 ltr",price:"",unit:"5 ltr",tags:"glue adhesive"},
+  {s:"Glue",item:"Glue 20 ltrs",price:"",unit:"20 ltr",tags:"glue adhesive"},
+  {s:"HPL",item:"Backing 406 morbida 63\"×165\" (1600×4200mm)",price:"129.00",unit:"sheet",tags:"hpl backing morbida large"},
+  {s:"HPL",item:"Backing 406 morbida 51\"×120\" (1300×3050mm)",price:"78.00",unit:"sheet",tags:"hpl backing morbida"},
+  {s:"HPL",item:"898 backing 48\"×120\" (3050×1220mm)",price:"26.00",unit:"sheet",tags:"hpl backing 898"},
+  {s:"HPL",item:"Orange peel / woodgrain 63\"×165\" (1600×4200mm)",price:"142.00",unit:"sheet",tags:"hpl orange peel woodgrain texture"},
+  {s:"HPL",item:"406 lucida 8'×4' (1220×2440mm)",price:"55.00",unit:"sheet",tags:"hpl lucida 406 gloss"},
+  {s:"HPL",item:"873 Aluminium HPL 51\"×120\" (3050×1300mm)",price:"185.00",unit:"sheet",tags:"hpl aluminium 873 metal"},
+  {s:"HPL",item:"873 Aluminium HPL 6\"×120\" (152×3050mm)",price:"29.75",unit:"sheet",tags:"hpl aluminium 873 strip"},
+  {s:"HPL",item:"874 Gold HPL 51\"×120\" (3050×1300mm)",price:"200.00",unit:"sheet",tags:"hpl gold 874"},
+  {s:"HPL",item:"874 Gold HPL 6\"×120\" (152×3050mm)",price:"32.50",unit:"sheet",tags:"hpl gold 874 strip"},
+  {s:"HPL",item:"Teak 7421, 7406, 7871 — 8'×4' (1220×2440mm)",price:"173.00",unit:"sheet",tags:"hpl teak wood"},
+  {s:"HPL",item:"Flat door panel Alu 873 — 6\"×120\"×¾\" (152×3050×20mm)",price:"68.50",unit:"each",tags:"hpl door panel aluminium 873"},
+  {s:"HPL",item:"Flat door panel Alu 873 — 24\"×120\"×¾\" (600×3050×20mm)",price:"212.50",unit:"each",tags:"hpl door panel aluminium 873 large"},
+  {s:"Joiners",item:"Joiner corner 24 7/8\" (630mm)",price:"11.85",unit:"each",tags:"joiner corner 630"},
+  {s:"Joiners",item:"Joiner T — 24 7/8\" (630mm)",price:"11.85",unit:"each",tags:"joiner t 630"},
+  {s:"MFC",item:"406hg 18mm — 2800×2100mm (high gloss)",price:"149.75",unit:"sheet",tags:"mfc board 406hg high gloss 2800"},
+  {s:"MFC",item:"Synchronised wood grain 18mm — 2800×2100mm",price:"149.75",unit:"sheet",tags:"mfc board synchronised wood grain 2800"},
+  {s:"MFC",item:"Various colours 18mm — 2800×2100mm (standard)",price:"102.00",unit:"sheet",tags:"mfc board standard colours 2800 2850"},
+  {s:"MFC",item:"Fibre board 3mm — 2440×2100mm",price:"47.50",unit:"sheet",tags:"mfc fibre board 3mm thin"},
+  {s:"MFC",item:"Fibre board 3mm — 2850×2100mm",price:"55.50",unit:"sheet",tags:"mfc fibre board 3mm thin large"},
+  {s:"MFC",item:"Chipboard bare 18mm — 4100×2070mm",price:"106.00",unit:"sheet",tags:"chipboard bare raw 18mm large"},
+  {s:"MFC",item:"1-side white melamine 28mm — 3660×1830mm",price:"143.00",unit:"sheet",tags:"mfc melamine white 28mm"},
+  {s:"Rubber",item:"30.4mm rubber edging — loose",price:"6.05",unit:"/mtr",tags:"rubber edging loose 30mm"},
+  {s:"Rubber",item:"30.4mm rubber edging — installed",price:"13.75",unit:"/mtr",tags:"rubber edging installed 30mm"},
+  {s:"Services",item:"ABS on doors",price:"4.80",unit:"/door",tags:"abs service door banding"},
+  {s:"Services",item:"ABS on MFC 18mm",price:"3.75",unit:"/mtr",tags:"abs service mfc 18mm banding"},
+  {s:"Services",item:"ABS on MFC 30mm",price:"5.50",unit:"/mtr",tags:"abs service mfc 30mm banding"},
+  {s:"Services",item:"ABS on MFC 36mm",price:"6.90",unit:"/mtr",tags:"abs service mfc 36mm banding"},
+  {s:"Services",item:"ABS on round edges ¾\"",price:"7.90",unit:"/mtr",tags:"abs service round edges"},
+  {s:"Services",item:"ABS on round edges 1¼\"",price:"9.25",unit:"/mtr",tags:"abs service round edges"},
+  {s:"Services",item:"ABS on round edges 1½\"",price:"12.00",unit:"/mtr",tags:"abs service round edges"},
+  {s:"Services",item:"Boring of hinge holes",price:"4.55",unit:"each",tags:"boring hinge holes drilling"},
+  {s:"Services",item:"Cutting — bow shaped arc with HPL edging per side",price:"45.00",unit:"/side",tags:"cutting arc bow hpl shaped"},
+  {s:"Services",item:"Cutting of doors",price:"4.55",unit:"/door",tags:"cutting doors"},
+  {s:"Services",item:"Cutting of MFC",price:"2.45",unit:"/cut",tags:"cutting mfc board"},
+  {s:"Services",item:"Cutting of tops — 45° / corner",price:"45.00",unit:"each",tags:"cutting 45 tops corner mitre"},
+  {s:"Services",item:"Cutting of tops — straight",price:"6.00",unit:"/cut",tags:"cutting tops straight"},
+  {s:"Services",item:"Cutting radius (3, 4, 5 or 6\")",price:"9.60",unit:"each",tags:"cutting radius curve"},
+  {s:"Services",item:"Laminate service 8'×4' (glue & labour)",price:"36.85",unit:"each",tags:"laminate service glue labour 8x4"},
+  {s:"Services",item:"Laminate service 7'×3\" (glue & labour)",price:"30.25",unit:"each",tags:"laminate service glue labour 7x3"},
+  {s:"Services",item:"Service handling charge — many pieces",price:"3.50",unit:"/pc",tags:"handling charge service"},
+  {s:"Services",item:"HPL edging on top — width ≤600mm",price:"11.50",unit:"/side",tags:"hpl edging top service 600"},
+  {s:"Services",item:"HPL edging on top — width >600mm",price:"11.50",unit:"/mtr",tags:"hpl edging top service wide"},
+  {s:"Services",item:"ABS edging on top — width ≤600mm",price:"7.95",unit:"/side",tags:"abs edging top service"},
+  {s:"Legs",item:"Table legs 720mm H / 60mm Ø — black/white (set of 4)",price:"81.00",unit:"set/4",tags:"table legs black white 720mm"},
+  {s:"Legs",item:"Table legs 720mm H / 60mm Ø — brushed aluminium (set of 4)",price:"91.00",unit:"set/4",tags:"table legs aluminium brushed 720mm"},
+  {s:"Legs",item:"Desk leg 725mm H / 630mm W",price:"",unit:"/leg",tags:"desk leg 725mm"},
+  {s:"White Boards",item:"White board 8'×4' — random colour back / ABS all round",price:"162.00",unit:"each",tags:"white board 8x4 whiteboard"},
+  {s:"White Boards",item:"White board 4'×4' — random colour back / ABS all round",price:"118.00",unit:"each",tags:"white board 4x4 whiteboard"},
+];
+
+const CAT_CLASSES = {
+  "ABS":"cat-abs","Accessories":"cat-accessories","Backsplashes":"cat-backsplashes",
+  "Sealant":"cat-sealant","Glue":"cat-glue","HPL":"cat-hpl","Joiners":"cat-joiners",
+  "MFC":"cat-mfc","Rubber":"cat-rubber","Services":"cat-services","Legs":"cat-legs","White Boards":"cat-white"
+};
+
+const CATS = [...new Set(DATA.map(d=>d.s))];
+
+let activeFilter = null;
+
+function highlight(text, q) {
+  if (!q) return text;
+  const esc = q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+  return text.replace(new RegExp(`(${esc})`, 'gi'), '<mark>$1</mark>');
+}
+
+function render() {
+  const rawQ = document.getElementById('search').value;
+  const q = rawQ.trim().toLowerCase();
+  const words = q ? q.split(/\s+/) : [];
+
+  let results = DATA;
+
+  if (activeFilter) {
+    results = results.filter(d => d.s === activeFilter);
+  }
+
+  if (words.length) {
+    results = results.filter(d => {
+      const hay = (d.item + ' ' + d.s + ' ' + d.tags).toLowerCase();
+      return words.every(w => hay.includes(w));
+    });
+  }
+
+  document.getElementById('count').textContent = results.length;
+  document.getElementById('query-label').textContent = q ? `// "${rawQ.toUpperCase()}"` : '';
+
+  const tbody = document.getElementById('tbody');
+  const empty = document.getElementById('empty');
+
+  if (!results.length) {
+    tbody.innerHTML = '';
+    empty.style.display = 'block';
+    return;
+  }
+  empty.style.display = 'none';
+
+  tbody.innerHTML = results.map((d, i) => {
+    const label = highlight(d.item, rawQ.trim());
+    const priceCell = d.price
+      ? `<td class="price">€ ${d.price}</td>`
+      : `<td class="price poa">POA</td>`;
+    const cc = CAT_CLASSES[d.s] || 'cat-abs';
+    return `<tr style="animation-delay:${Math.min(i*0.02,0.3)}s">
+      <td><span class="cat ${cc}">${d.s}</span></td>
+      <td class="item-name">${label}</td>
+      ${priceCell}
+      <td class="unit">${d.unit}</td>
+    </tr>`;
+  }).join('');
+}
+
+function buildPills() {
+  const container = document.getElementById('pills');
+  CATS.forEach(cat => {
+    const btn = document.createElement('button');
+    btn.className = 'pill';
+    btn.textContent = cat;
+    btn.onclick = () => {
+      if (activeFilter === cat) {
+        activeFilter = null;
+        btn.classList.remove('active');
+      } else {
+        document.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+        activeFilter = cat;
+        btn.classList.add('active');
+      }
+      render();
+    };
+    container.appendChild(btn);
+  });
+}
+
+document.getElementById('search').addEventListener('input', render);
+buildPills();
+render();
+</script>
+</body>
+</html>
